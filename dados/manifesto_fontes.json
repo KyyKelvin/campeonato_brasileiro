@@ -1,0 +1,72 @@
+[
+  {
+    "arquivo": "partidas_adao.csv",
+    "url": "https://raw.githubusercontent.com/adaoduque/Brasileirao_Dataset/15f027c3be337bb130d6ae94436b5cdca737377c/campeonato-brasileiro-full.csv",
+    "autor": "Adão Duque",
+    "nota": "Partidas históricas; temporada reconstruída e auditada.",
+    "versao": "15f027c3be337bb130d6ae94436b5cdca737377c",
+    "coletado_em_utc": "2026-11-26T02:06:33.783688+00:00",
+    "bytes": 1187343,
+    "sha256": "c09d03d36debfd7d7aee71da9a9f0909b5e420fc80a1705f215efc93c76e83fc"
+  },
+  {
+    "arquivo": "estatisticas_adao.csv",
+    "url": "https://raw.githubusercontent.com/adaoduque/Brasileirao_Dataset/15f027c3be337bb130d6ae94436b5cdca737377c/campeonato-brasileiro-estatisticas-full.csv",
+    "autor": "Adão Duque",
+    "nota": "Estatísticas por equipe/jogo; zeros de preenchimento exigem tratamento.",
+    "versao": "15f027c3be337bb130d6ae94436b5cdca737377c",
+    "coletado_em_utc": "2026-11-26T02:06:33.342552+00:00",
+    "bytes": 1158368,
+    "sha256": "f6b9a1198fbc5641c0d0257ff7510029bb01aa01bbfbf692013529f7849f6c20"
+  },
+  {
+    "arquivo": "publico_transfermarkt.csv",
+    "url": "https://raw.githubusercontent.com/Leopachecop/brasileirao-dashboard/80b6797475c6de57b5a0dc647e93a0e328902860/mundo_transfermarkt_competicoes_brasileirao_serie_a.csv",
+    "autor": "Base dos Dados / Transfermarkt; espelho Leopachecop",
+    "nota": "Público presente segundo dicionário; capacidade cadastrada sem vigência histórica comprovada.",
+    "versao": "80b6797475c6de57b5a0dc647e93a0e328902860",
+    "coletado_em_utc": "2026-11-26T02:06:33.160906+00:00",
+    "bytes": 1427273,
+    "sha256": "d39c4e5d6bfcda6c35c670f139f7b41c0f692600fc0e5c35b2712e8143cf89a9"
+  },
+  {
+    "arquivo": "publico_2024.csv",
+    "url": "https://raw.githubusercontent.com/Niltin/analise-brasileirao-2024/4b2eb14d9a3844a2adc259fb154a4af7f9c0ca31/dados.csv",
+    "autor": "Fábio Schirmann / Kaggle; espelho Niltin",
+    "nota": "Público informado: definição pagante/presente não comprovada. Manter 2024 separado.",
+    "versao": "4b2eb14d9a3844a2adc259fb154a4af7f9c0ca31",
+    "coletado_em_utc": "2026-11-26T02:06:33.013721+00:00",
+    "bytes": 29992,
+    "sha256": "4adc76587ca64ade1982f2098cbcf4511eb94da6e9e4cf7bfbfbd490c8625da3"
+  },
+  {
+    "arquivo": "resultados_football_data.csv",
+    "url": "https://football-data.co.uk/new/BRA.csv",
+    "autor": "Football-Data.co.uk",
+    "nota": "Resultados e temporada explícita; odds não utilizadas.",
+    "versao": "snapshot",
+    "coletado_em_utc": "2026-11-26T02:06:33.509514+00:00",
+    "bytes": 692673,
+    "sha256": "e3d47bdc6d741104387adddbb52c4c6d00064816b4647ae5958f1bfaa94ccb7b"
+  },
+  {
+    "arquivo": "partidas_sofascore.json",
+    "url": "https://raw.githubusercontent.com/leeofernandes1980/brasileirao-dataset/8ea1508f4e7d1d24146c9e0d9981ddb54401e208/dashboard/public/data/json/partidas_resumo.json",
+    "autor": "Leonardo Fernandes / Sofascore",
+    "nota": "Contém também jogos não disputados; não substituir os resultados-base sem conferência.",
+    "versao": "8ea1508f4e7d1d24146c9e0d9981ddb54401e208",
+    "coletado_em_utc": "2026-11-26T02:06:33.830040+00:00",
+    "bytes": 1999246,
+    "sha256": "a4a576eb4465618d50339c1cfb6d01b4ff90f7811e01c458d33c89ce3342f6cc"
+  },
+  {
+    "arquivo": "estatisticas_sofascore.json",
+    "url": "https://raw.githubusercontent.com/leeofernandes1980/brasileirao-dataset/8ea1508f4e7d1d24146c9e0d9981ddb54401e208/dashboard/public/data/json/estatisticas.json",
+    "autor": "Leonardo Fernandes / Sofascore",
+    "nota": "Complemento de chutes totais 2024–2026. Chutes no alvo ausentes não são imputados.",
+    "versao": "8ea1508f4e7d1d24146c9e0d9981ddb54401e208",
+    "coletado_em_utc": "2026-11-26T02:06:34.581185+00:00",
+    "bytes": 5275359,
+    "sha256": "3a318291e9747bbc5f4cae8df6f4aff2483af34d15b1a64977a27edaecd89183"
+  }
+]

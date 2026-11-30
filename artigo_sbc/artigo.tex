@@ -1,0 +1,217 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[main,import]{portuguese}
+\usepackage{graphicx,url,booktabs,amsmath}
+\usepackage{xurl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\sloppy
+\title{Mando de campo, público e desempenho ofensivo no Brasileirão: integração de dados de 2003 a 2026}
+\author{[PENDENTE: nomes da dupla e professores, nesta ordem]}
+\address{[PENDENTE: instituição, cidade e estado]
+\email{[PENDENTE: e-mails dos autores]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This observational study integrates public Brazilian Série A datasets (2003--November 2026; 9,524 matches) with variable-specific coverage. Across complete seasons, the mean within-club home--away performance difference was 26.0 percentage points (95\% CI: 23.6--28.4). Attendance and home performance were associated across 40 clubs (Spearman's $\rho=0.563$); shots on target and goals, across 30 clubs ($\rho=0.916$). An auxiliary published annual series records nine Flamengo attendance leads in 2003--2025; the CBF confirms five league titles in 2003--2026. Different source definitions and time windows preclude a causal or like-for-like title interpretation.
+\end{abstract}
+\begin{resumo}
+Este estudo observacional integra bases públicas da Série A (2003--novembro de 2026; 9.524 partidas), com cobertura variável. Nas temporadas completas, a diferença média intraclube de aproveitamento casa--fora foi 26,0 pontos percentuais (IC95\%: 23,6--28,4). Público e aproveitamento em casa associaram-se em 40 clubes (Spearman $\rho=0,563$); finalizações no alvo e gols, em 30 ($\rho=0,916$). Série anual publicada complementar registra nove lideranças de público do Flamengo em 2003--2025; a CBF confirma cinco títulos oficiais em 2003--2026. Definições e períodos distintos impedem equiparar diretamente essas contagens ou inferir causalidade.
+\end{resumo}
+\noindent\textbf{Palavras-chave:} futebol brasileiro; integração de dados; mando de campo; público; análise exploratória.
+
+\section{Introdução}
+O Campeonato Brasileiro Série A oferece um contexto para estudar a relação entre local da partida, presença de público e desempenho esportivo. Desde 2003, a competição adota pontos corridos, permitindo acompanhar confrontos de ida e volta, embora o número de participantes e a disponibilidade de registros variem entre edições. A comparação longitudinal exige distinguir temporadas esportivas de anos civis, resultados em campo de decisões administrativas e ausência de informação de público efetivamente igual a zero.
+
+A vantagem de jogar em casa é amplamente investigada, mas envolve fatores interdependentes, como deslocamento, familiaridade, apoio das arquibancadas e qualidade das equipes \cite{pollard2008}. No contexto brasileiro, pesquisas sobre partidas durante a pandemia reforçam a necessidade de considerar o período e as características dos clubes \cite{ribeiro2022,dellagrana2023}. Uma correlação entre público e desempenho, isoladamente, não identifica qual fator precede ou provoca o outro.
+
+O problema abordado neste artigo é também computacional: bases abertas apresentam chaves, definições e coberturas diferentes. Agregar essas fontes sem conferir a granularidade pode converter faltantes em evidência, comparar públicos pagantes e presentes como se fossem equivalentes ou atribuir a todos os anos a cobertura disponível em poucos deles. A contribuição proposta é uma análise empírica com integração auditável, critérios explícitos de seleção e resultados acompanhados de suas limitações.
+
+A pergunta principal é: \emph{como o mando de campo e o público se associam ao aproveitamento dos clubes na Série A, e como a produção ofensiva se relaciona aos gols, nos recortes efetivamente cobertos entre 2003 e 2026?} O objetivo é quantificar essas associações e verificar sua sensibilidade à cobertura e ao tratamento dos dados. Como objetivo secundário descritivo, confrontam-se líderes anuais de público publicados e campeões oficiais, sem tomar a coincidência como evidência de efeito da torcida. Consideram-se três hipóteses exploratórias: aproveitamento maior em casa; associação positiva entre público e aproveitamento como mandante; e associação positiva entre finalizações no alvo e gols. Não houve pré-registro; as hipóteses orientam uma análise exploratória, e não um teste confirmatório independente.
+
+\section{Trabalhos relacionados}
+Uma revisão da literatura \cite{pollard2008} apresenta a vantagem de mando como um problema cuja explicação envolve diversos mecanismos. Essa perspectiva orienta a interpretação deste estudo: mando é uma característica observada, mas reúne condições esportivas e contextuais não isoladas pelas comparações disponíveis.
+
+Um estudo brasileiro \cite{ribeiro2022} analisou 2.280 partidas das Séries A e B de 2018 a 2020. Na Série A, a vantagem foi menor em 2019 e 2020 do que em 2018; na Série B, não identificaram mudança entre as temporadas. O resultado anterior ao fechamento dos estádios recomenda cautela ao atribuir toda variação à ausência de torcida. Os autores também destacam mudanças de calendário e regras no período. Sua medida baseada na variação relativa de pontos difere da diferença de aproveitamento em pontos percentuais adotada aqui; os valores não são diretamente intercambiáveis.
+
+Outra análise \cite{dellagrana2023} estudou 4.162 partidas da Série A entre 2012 e 2022, considerando presença de público e qualidade das equipes. A classificação das equipes por desempenho evidencia um fator que precisa ser considerado ao interpretar associações agregadas. Seu desenho e seu tratamento dos jogos sem público diferem dos utilizados neste artigo, que preserva zeros classificados e explicita filtros por análise.
+
+O presente trabalho amplia a descrição dos resultados esportivos até o snapshot de 2026 e combina público, placares e finalizações com auditoria das junções. Essa extensão temporal não significa cobertura completa de todas as variáveis, nem substitui modelos que controlem força das equipes. A contribuição concentra-se na rastreabilidade do processamento, na separação das unidades de análise e na avaliação de sensibilidade. Para a incerteza exploratória, utiliza-se reamostragem bootstrap, conforme o princípio de estimar a variabilidade a partir da amostra observada \cite{efron1993}.
+
+\section{Metodologia}
+\subsection{Desenho, fontes e recorte}
+Trata-se de estudo observacional retrospectivo, com dados públicos secundários de partidas e agregações por clube-temporada. O corte do projeto é 25 de novembro de 2026, horário de São Paulo; os arquivos foram coletados em 26 de novembro em UTC. O snapshot possui 9.524 partidas de 46 clubes em 24 edições. As temporadas completas de 2003 a 2025 somam 9.165 jogos; 2026 contribui com 359 partidas e participa apenas das descrições temporais. A edição de 2016 possui 379 jogos com resultado, sem criação de placar para a partida não disputada.
+
+Resultados de 2003--2024 e estatísticas ofensivas provêm do repositório de Duque \cite{duque}. Football-Data complementa os resultados de 2025--2026 e permite conferir temporadas sobrepostas \cite{football}. Público e capacidade cadastrada são obtidos do conjunto Transfermarkt disponibilizado pela Base dos Dados, consultado por espelho versionado \cite{transfermarkt}. O complemento de público de 2024 tem definição de pagante/presente não comprovada \cite{publico2024} e não integra a correlação principal. As fontes públicas foram escolhidas por oferecerem arquivos processáveis, confrontos identificáveis e variáveis complementares; disponibilidade pública não garante independência das origens ou exatidão documental.
+
+\begin{table}[htbp]
+\centering
+\caption{Recortes utilizados. A unidade e a cobertura dependem da pergunta.}
+\label{tab:recortes}
+\begin{tabular}{p{4.3cm}p{3cm}p{6cm}}
+\toprule
+Análise & Período & Amostra e critério \\
+\midrule
+Resultados descritivos & 2003--2026 & 9.524 partidas; 2026 parcial \\
+Diferença casa--fora & 2003--2025 & 45 clubes; temporadas completas \\
+Público e aproveitamento & 2007--2023 & 40 clubes, 279 clube-temporadas; cobertura $\geq90\%$; sem 2020--2021 \\
+Finalizações e gols & 2017--2023 & 30 clubes após filtro anual de cobertura $\geq90\%$ \\
+Janelas da pandemia & 2017--2024 & 3.040 partidas, em três períodos \\
+Ocupação aproximada & 2014--2023 & 3.124 jogos com público positivo e capacidade utilizável \\
+Líderes anuais publicados & 2003--2025 & 22 edições com líder informado; 2020 sem atribuição \\
+Campeões oficiais & 2003--2026 & 24 edições; título de 2026 confirmado, temporada parcial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para complementar o período sem público por partida, foi montada uma série de \emph{líderes anuais publicados} de 2003 a 2025, exceto 2020. Os anos de 2003 a 2016 seguem a compilação de Rodrigues baseada em registros históricos \cite{rodrigues2017}; 2017--2023 seguem a série da Wikipédia, exceto 2021, conferido também em Rodrigues \cite{wikipublicos,rodrigues2021}; 2024 usa o ranking de pagantes da CBF \cite{cbfpublico2024} e 2025, o balanço final de pagantes do ge \cite{gepublico2025}. O CSV suplementar conserva a fonte de cada linha. A relação de campeões de 2003--2025 foi confrontada com a publicação da CBF que confirma também o campeão de 2026 \cite{cbftitulo2026}. A temporada de 2026 ainda estava em andamento no corte e não recebeu líder anual de público.
+
+O exercício secundário atribui uma liderança simbólica ao clube indicado como maior média por jogo como mandante em cada fonte anual. Contam-se as lideranças por clube e as coincidências anuais com o campeão oficial. Não se distribui a média anual pelas partidas ausentes, nem se aplica a ela o filtro de cobertura da análise principal. A série é heterogênea: a compilação de 2003--2016 não explicita a distinção entre pagantes e presentes; em 2021, a média publicada do Atlético-MG refere-se a presentes durante a reabertura \cite{rodrigues2021}; para 2025, 58.554 pagantes no ge diferem de 62.287 presentes no balanço posterior da CBF \cite{gepublico2025,cbfpublico2025}. Também há conflito em 2004: a compilação histórica atribui a liderança ao Corinthians, enquanto a tabela específica da edição na Wikipédia mostra São Paulo com 13.563 e Corinthians com 13.542 \cite{rodrigues2017,wiki2004}. O resultado de 2004 é reportado sob ressalva, com análise de sensibilidade para a troca do líder.
+
+Dados da Seguidados foram examinados, mas seu indicador de mandante pode excluir a torcida visitante \cite{seguidados2026}; essa medida não equivale ao público total do estádio. A RSSSF informa que algumas médias são de mandos e outras incluem jogos fora \cite{rsssfmedias}; tampouco foi fundida à série principal. Não foram reconstruídos todos os borderôs CBF de 2003--2006: apenas os líderes e suas médias publicados são utilizáveis nesta comparação. [PENDENTE: conciliar os borderôs de 2004 e completar as médias de todos os clubes de 2003--2006, se desejado para análise inferencial.] A meteorologia permaneceu fora do escopo.
+
+\subsection{Integração, limpeza e controles}
+O pipeline em Python/Pandas preserva os arquivos brutos, registra URL, versão, data de coleta e hash SHA-256 e normaliza aliases dos clubes. A chave principal é a combinação \emph{temporada, mandante, visitante}. Dentro do recorte e da estrutura de ida e volta, sua unicidade é verificada antes da junção; as operações especificam a cardinalidade esperada. Para estatísticas, acrescenta-se o clube, obtendo uma linha por equipe-jogo. A tabela resultante deve conter exatamente duas equipes por partida.
+
+A data foi retirada da chave de público após a identificação de 2.013 divergências entre as fontes; os placares são comparados para conferir os pareamentos. A temporada esportiva é preservada, inclusive para partidas da edição 2020 realizadas no ano civil seguinte. Em 4.939 confrontos sobrepostos entre resultados históricos e Football-Data e em 6.742 confrontos associados ao Transfermarkt, não foram encontrados conflitos de placar. Essa concordância sustenta a consistência dos pareamentos verificados, mas não comprova independência das fontes nem elimina todos os erros possíveis.
+
+Público ausente não é convertido em zero. Zeros com classificação compatível com as restrições de público ou comprovação documental são preservados; 242 zeros sem confirmação ficam em quarentena. Em 2024, 28 registros tinham formato abreviado ambíguo: quatro foram corrigidos com documentação e 24 permaneceram ausentes. Três cadastros incompatíveis de estádio foram corrigidos pela base de resultados, suspendendo a capacidade correspondente. O conjunto final mantém 6.573 partidas com público válido, de definições e períodos diferentes; esse total não é o tamanho da amostra da correlação.
+
+Valores acima de $Q_3+1{,}5\,IQR$ do público anual são sinalizados, sem exclusão automática. Foram preservados 216 registros extremos, pois público elevado pode representar uma partida válida. A remoção desses valores é utilizada somente em análise de sensibilidade. Não se considera que a regra IQR, isoladamente, comprove erro. Chutes negativos ou superiores aos chutes totais são invalidados; blocos de estatísticas zeradas não são interpretados como desempenho esportivo real. O recorte utilizável de chutes no alvo tem 5.270 observações equipe-jogo antes do filtro anual de cobertura.
+
+\subsection{Variáveis e agregação}
+O aproveitamento é definido por $A=(3V+E)/(3J)$, em que $V$, $E$ e $J$ representam vitórias, empates e jogos. Calcula-se o aproveitamento de casa e de fora em cada clube-temporada. Para cada clube $c$, obtém-se a média $D_c$ das diferenças anuais $A_{c,t}^{casa}-A_{c,t}^{fora}$, usando temporadas completas. A média dos $D_c$ atribui o mesmo peso final a cada clube; assim, difere de uma taxa calculada diretamente em todas as partidas. Os pontos refletem os resultados em campo e não incorporam punições administrativas.
+
+Para público, calcula-se a média dos jogos como mandante com informação válida, incluindo zeros preservados, e a cobertura como número desses jogos dividido pelos mandos observados. A análise principal mantém clube-temporadas com cobertura de pelo menos 90\%, público da série Transfermarkt e temporadas completas, excluindo 2020--2021. Público e aproveitamento são agregados para uma linha por clube, pelas médias das mesmas temporadas elegíveis. A correlação resultante compara perfis de clubes; não estima a variação da chance de vitória quando se acrescenta público a uma partida.
+
+Para finalizações, médias de gols e chutes no alvo são calculadas nos mesmos jogos válidos de cada clube-temporada. Retêm-se unidades com pelo menos 90\% dos jogos cobertos; depois, calculam-se médias anuais por clube. Não se trata de uma medida de qualidade das chances, como gols esperados (xG), e as estatísticas são conhecidas durante ou após a partida.
+
+A ocupação aproximada é o público dividido pela capacidade cadastrada, em faixas de 20 pontos percentuais. Como não há vigência histórica validada de capacidades e setores, a variável é descritiva. As janelas 2017--2019, 2020--2021 e 2022--2024 permitem comparar distribuições de resultados. A janela intermediária é temporal e inclui o retorno parcial do público em 2021.
+
+\subsection{Estatística, sensibilidade e reprodução}
+Aplica-se Spearman às associações público--aproveitamento e finalizações--gols. Intervalos percentis de 95\% são estimados por 5.000 reamostragens dos clubes, com reposição. Para o mando, o teste bilateral por inversão aleatória dos sinais de $D_c$ usa 50.000 repetições. O valor-p é $(1+b)/(50.000+1)$, sendo $b$ o número de valores simulados com magnitude pelo menos igual à observada. O intervalo da diferença média também é obtido por bootstrap de clubes. A semente utilizada é 42.
+
+Clubes enfrentam-se entre si, compartilham temporadas e participam de quantidades distintas de edições. Portanto, as unidades não são plenamente independentes; a inversão de sinais pressupõe uma simetria de referência que não corresponde à aleatorização experimental do mando. Os intervalos e o valor-p são exploratórios. Não se aplicou ajuste de multiplicidade; priorizam-se magnitude e limites interpretativos.
+
+A sensibilidade da associação de público compara coberturas mínimas de 90\% e 100\%, inclusão e exclusão de 2020--2021 e exclusão dos extremos IQR mantendo as unidades elegíveis. O ambiente registra Pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0 e Matplotlib 3.10.8. O material suplementar contém código, dependências, manifesto e relatórios; o projeto também dispõe de notebooks. Na preparação deste manuscrito, as correlações e a diferença média foram recalculadas a partir das tabelas exportadas. [PENDENTE: URL pública do repositório, versão final e licença de distribuição.] São utilizados dados agregados de eventos esportivos, sem recrutamento ou dados sensíveis individuais; [PENDENTE: confirmar exigência institucional de avaliação ética e declaração de uso de ferramentas de IA].
+
+\section{Resultados}
+\subsection{Vantagem observada do mando e gols}
+A diferença média intraclube de aproveitamento entre casa e fora foi de 26,0 pontos percentuais, com IC95\% exploratório de 23,6 a 28,4, em 45 clubes. O teste por inversão de sinais produziu $p\approx0,00002$, correspondente ao limite de resolução da simulação com a correção adotada. Esse valor não deve ser reportado como zero nem interpretado como probabilidade de a hipótese nula ser verdadeira.
+
+Nas 9.165 partidas de temporadas completas, houve 4.550 vitórias de mandantes (49,65\%), 2.420 empates (26,40\%) e 2.195 vitórias de visitantes (23,95\%). A Figura~\ref{fig:resultados} apresenta as taxas por edição e identifica 2026 como parcial. A diferença de 25,70 pontos percentuais entre frequências globais de vitória e a diferença de 26,0 pontos percentuais entre aproveitamentos por clube são indicadores distintos, com ponderações e denominadores diferentes.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/resultados.pdf}
+\caption{Distribuição dos resultados por temporada: 9.524 partidas de 2003--2026; a área final sombreada indica 359 jogos de 2026. Fonte: resultados integrados de Duque e Football-Data.}
+\label{fig:resultados}
+\end{figure}
+
+Os mandantes marcaram, em média, 1,535 gol por partida nas temporadas completas, e os visitantes, 1,026, uma diferença de 0,509 gol. A Figura~\ref{fig:gols} mostra a evolução das médias anuais. Usar médias evita que edições com mais participantes pareçam mais produtivas apenas por terem mais jogos. A diferença ofensiva acompanha a vantagem de resultados, mas não identifica sua origem.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/gols.pdf}
+\caption{Gols por partida do mandante e do visitante, por temporada. São utilizadas as mesmas 9.524 partidas; 2026 é parcial. Fonte: resultados integrados.}
+\label{fig:gols}
+\end{figure}
+
+\subsection{Público e aproveitamento como mandante}
+Na amostra de 40 clubes e 279 clube-temporadas elegíveis, público médio e aproveitamento em casa apresentaram associação positiva: $\rho=0,563$, IC95\% de 0,311 a 0,732 (Figura~\ref{fig:publico}). O resultado corresponde à comparação entre as médias dos clubes. A dispersão indica que público elevado não determina um aproveitamento único e que fatores adicionais permanecem relevantes.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/publico.pdf}
+\caption{Público e aproveitamento em casa: cada ponto é um clube, agregado pelas mesmas temporadas elegíveis de 2007--2023, excluindo 2020--2021. Cobertura mínima anual de 90\%; 40 clubes. Fonte: Transfermarkt e resultados integrados.}
+\label{fig:publico}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\caption{Sensibilidade da correlação entre público e aproveitamento.}
+\label{tab:sensibilidade}
+\begin{tabular}{p{10cm}rr}
+\toprule Critério & Clubes & $\rho$ \\
+\midrule
+Cobertura $\geq90\%$, sem 2020--2021 & 40 & 0,563 \\
+Cobertura $\geq90\%$, com 2020--2021 & 40 & 0,557 \\
+Cobertura 100\%, sem 2020--2021 & 38 & 0,483 \\
+Cobertura 100\%, com 2020--2021 & 38 & 0,493 \\
+Sem extremos IQR, mesmas unidades principais & 40 & 0,554 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os cenários da Tabela~\ref{tab:sensibilidade} preservam a associação positiva, entre 0,483 e 0,563. A restrição à cobertura integral reduz a correlação e altera a composição da amostra. A exclusão de extremos IQR produz valor próximo ao principal, sugerindo que esses registros, isoladamente, não explicam a associação observada. Na conferência numérica, arredondar as médias de aproveitamento para 12 casas decimais, consolidando empates afetados pela representação computacional, resulta em $\rho=0,561$, sem mudança substantiva. O valor principal reproduz o pipeline original com leitura dos CSVs em precisão \texttt{round\_trip}. Isso não demonstra ausência de viés por dados faltantes ou diferenças sistemáticas entre clubes.
+
+\subsection{Produção ofensiva e contexto das restrições}
+Finalizações no alvo e gols apresentaram $\rho=0,916$, IC95\% de 0,767 a 0,976, nos 30 clubes selecionados (Figura~\ref{fig:finalizacoes}). A associação é forte, mas parcialmente vinculada à definição das variáveis: gols normalmente fazem parte das finalizações no alvo. A evidência descreve desempenho ofensivo agregado e não permite estimar a qualidade individual de cada chance nem prever partidas futuras.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/finalizacoes.pdf}
+\caption{Médias por clube de finalizações no alvo e gols nos mesmos jogos válidos, após filtro anual de cobertura de 90\%, em 2017--2023. São 30 clubes; antes do filtro, 5.270 observações equipe-jogo utilizáveis. Fonte: Duque.}
+\label{fig:finalizacoes}
+\end{figure}
+
+Nas janelas temporais, mandantes venceram 48,51\% das 1.140 partidas de 2017--2019, 45,39\% das 760 partidas de 2020--2021 e 46,14\% das 1.140 partidas de 2022--2024 (Figura~\ref{fig:pandemia}). Houve queda de 3,11 pontos percentuais entre as duas primeiras janelas e recuperação de 0,75 ponto na terceira. O período posterior não retomou a frequência inicial neste recorte, resultado que impede uma narrativa simples de retorno integral da vantagem com a torcida.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/pandemia.pdf}
+\caption{Resultados em três janelas temporais: 3.040 partidas no total. O grupo 2020--2021 inclui jogos com público após a reabertura; a comparação não identifica isoladamente o efeito das restrições. Fonte: resultados integrados.}
+\label{fig:pandemia}
+\end{figure}
+
+No diagnóstico específico de 2021, a base registra 218 jogos com público zero e 162 com público positivo; as respectivas frequências de vitória do mandante foram 38,07\% e 56,17\%. Como os grupos diferem em momento da temporada, clubes e condições de reabertura, essa diferença não é uma estimativa causal. A classificação também depende da definição de público da fonte.
+
+\subsection{Achados secundários e qualidade das comparações}
+Nas 3.124 partidas com ocupação aproximada utilizável, a frequência de vitória do mandante variou de 46,97\% na faixa até 20\% de ocupação (479 jogos) a 51,23\% na faixa de 80--100\% (324 jogos). As faixas intermediárias apresentaram 49,26\%, 50,07\% e 50,78\%, com 1.013, 729 e 579 jogos, respectivamente. A tendência descritiva deve ser lida considerando capacidades históricas não verificadas e composição desigual dos grupos.
+
+No ranking de estádios, restrito a 2014--2019 e 2022--2023, público positivo e ao menos 30 partidas, a Neo Química Arena apresentou média de 34.859 pessoas em 146 jogos, e o Maracanã, 33.195 em 268. O primeiro reuniu um clube mandante; o segundo, quatro na amostra. Receber jogos de mais clubes pode elevar o total de visitantes ao longo do período sem necessariamente elevar a média por jogo. Além disso, excluir jogos com público zero faz dessas médias descrições condicionadas ao público positivo, não médias irrestritas dos estádios.
+
+\subsection{Levantamento histórico das lideranças de público}
+A série anual complementar identifica 22 edições com líder publicado entre 2003 e 2025, sem atribuir liderança em 2020. Para os quatro anos ausentes da base principal por partida, os líderes e médias reportados são Cruzeiro em 2003 (26.366 pessoas por jogo), Corinthians em 2004 (13.547, sob ressalva), Corinthians em 2005 (27.330) e Grêmio em 2006 (25.630) \cite{rodrigues2017}. Esses valores não suprem as médias dos demais clubes nem os públicos dos jogos individuais. A Figura~\ref{fig:historico} mostra as médias publicadas do líder por edição; os pontos não formam uma série homogênea de público pagante.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figuras/lideres_historicos.pdf}
+\caption{Média anual publicada do clube líder de público como mandante, 2003--2025 (22 edições). Não há ponto em 2020. O círculo externo destaca 2004, cujo líder diverge entre compilações; 2021 usa presentes em período de reabertura. Pontos de fontes e definições distintas não são usados na correlação principal. Fontes por ano no CSV suplementar.}
+\label{fig:historico}
+\end{figure}
+
+Nessa série, o Flamengo aparece como líder em nove edições (2007--2009, 2018--2019 e 2022--2025), o Corinthians em sete, o Cruzeiro em três e Grêmio, Palmeiras e Atlético-MG em uma cada. A tabela~\ref{tab:publicotitulos} apresenta essas contagens ao lado dos títulos oficiais, com os períodos indicados em cada coluna. O Flamengo conquistou quatro títulos oficiais até 2025 (2009, 2019, 2020 e 2025) e o quinto em 2026, já confirmado pela CBF apesar de a edição ainda não ter encerrado no corte \cite{cbftitulo2026}. Assim, os números nove e cinco respondem a perguntas diferentes: liderança de público em 22 edições com registro e títulos oficiais em 24 edições.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Lideranças simbólicas de público publicadas e títulos oficiais na era de pontos corridos. Público: 2003--2025, sem 2020; os títulos oficiais cobrem os intervalos indicados.}
+\label{tab:publicotitulos}
+\input{figuras/tabela_publico_titulos.tex}
+\end{table}
+
+O líder de público também foi campeão oficial em 12 das 22 edições comparadas. Trata-se de uma coincidência descritiva, não de uma estimativa do efeito da torcida. Se prevalecer a tabela específica de 2004 que aponta São Paulo em vez de Corinthians, o Corinthians passa de sete para seis lideranças e São Paulo recebe uma; a contagem do Flamengo e o número de coincidências permanecem iguais, pois o campeão de 2004 foi Santos \cite{wiki2004,cbftitulo2026}. A série de 2021 também exige leitura separada: a média de 42.300 presentes atribuída ao Atlético-MG decorre da reabertura e não equivale à média de todos os seus mandos incluindo portões fechados. Em 2025, o Flamengo registrou 58.554 \emph{pagantes} por mando no ge e 62.287 \emph{presentes} em retrospectiva da CBF; nenhuma das duas medidas identifica exclusivamente torcedores do mandante \cite{gepublico2025,cbfpublico2025}.
+
+Como conferência interna, a regra mais restritiva da base por partida, que exige cobertura de ao menos 90\% para todos os clubes da edição, seleciona apenas 13 temporadas: 2007, 2009--2013, 2016--2019 e 2021--2023. Nesse subconjunto, o Flamengo lidera seis vezes e o Corinthians quatro. O resultado é coerente com o critério mais limitado, mas não deve ser apresentado como total da era dos pontos corridos. A divergência entre seis e nove decorre do recorte e das fontes, não de títulos oficiais perdidos. Nenhuma liderança anterior a 2003 é inferida neste estudo.
+
+\section{Discussão}
+Os resultados indicam vantagem observada do mando e associações positivas entre público e aproveitamento, assim como entre finalizações no alvo e gols, nas amostras selecionadas. A magnitude da diferença casa--fora é consistente com a relevância do local do jogo, mas sua interpretação envolve múltiplos mecanismos. Deslocamento, qualidade das equipes, estádio e decisões esportivas são explicações alternativas que a análise agregada não discrimina.
+
+A comparação temporal dialoga com achados anteriores \cite{ribeiro2022}, que apontaram variação da vantagem brasileira inclusive entre temporadas anteriores ao fechamento dos estádios. A ausência de retorno integral da taxa de vitórias do mandante em 2022--2024 reforça que diferenças entre períodos não devem ser atribuídas automaticamente ao público. Outra análise \cite{dellagrana2023} considerou a qualidade das equipes, aspecto ausente do ajuste estatístico deste estudo. As medidas de vantagem utilizadas na literatura e neste artigo possuem denominadores diferentes; a comparação é conceitual, sem equiparar suas magnitudes.
+
+Há ainda uma divergência concreta de classificação: um estudo anterior \cite{dellagrana2023} reporta 219 partidas sem público em 2021, enquanto o snapshot aqui utilizado contém 218 registros de público zero. A diferença pode decorrer de definição de público ou curadoria; a identificação e conciliação documental do confronto divergente permanecem pendentes. Assim, os subgrupos zero/positivo funcionam como diagnóstico, sem pretensão de reproduzir exatamente a amostra anterior.
+
+A associação público--aproveitamento é compatível tanto com participação da torcida no ambiente da partida quanto com causalidade reversa: clubes com melhor desempenho podem atrair mais espectadores. Recursos financeiros, tamanho da torcida, preços, adversários e capacidade dos estádios também podem influenciar ambas as variáveis. Como a unidade final é o clube, não se deve transportar a correlação diretamente para a probabilidade de vitória de uma partida. O filtro de cobertura melhora a comparabilidade, mas pode selecionar clubes com maior documentação.
+
+A correlação ofensiva requer cautela adicional por compartilhar informação com o próprio desfecho. O gol costuma integrar o conjunto de chutes no alvo; portanto, a associação não constitui descoberta independente sobre qualidade das chances. Uma extensão para previsão exigiria usar apenas informações anteriores ao jogo, separar treino e avaliação no tempo e comparar o desempenho com modelos de referência. Esses procedimentos não foram realizados neste estudo.
+
+O levantamento das lideranças de público amplia a cobertura temporal da pergunta histórica, sobretudo para 2003--2006, 2008, 2014--2015 e 2024--2025. Essa ampliação tem custo metodológico: as fontes anuais publicam o vencedor e sua média, mas nem sempre permitem reconstruir o denominador, os demais clubes ou a distinção entre pagantes e presentes. A controvérsia de 2004 altera uma liderança entre Corinthians e São Paulo, e a reabertura de 2021 afeta a comparabilidade da média. A média do Flamengo em 2025 varia conforme se contam pagantes ou presentes, embora sua liderança publicada não dependa dessa diferença. Portanto, o levantamento sustenta uma comparação histórica descritiva com fontes identificadas, não uma nova correlação nem um teste de mecanismo causal. O caso de 2026 ilustra por que o título esportivo já confirmado e a liderança anual de público ainda indefinida devem receber rótulos diferentes.
+
+As principais ameaças à validade são a heterogeneidade das fontes, faltantes possivelmente não aleatórios, capacidade sem vigência histórica, erros compartilhados entre provedores e dependência entre clubes e temporadas. Os 216 extremos preservados e os cenários de sensibilidade mostram como decisões de limpeza afetam resultados, mas não substituem a verificação dos borderôs. Os testes automatizados comprovam propriedades do processamento, não a veracidade de cada registro de origem. A série parcial de 2026 amplia a descrição disponível; as inferências principais permanecem em temporadas encerradas.
+
+Do ponto de vista computacional, o ganho do pipeline está em tornar essas decisões inspecionáveis. A combinação de cardinalidade controlada, comparação de placares, dicionário de variáveis, cobertura por edição e preservação de dados brutos permite localizar o suporte de cada afirmação. Para evoluir a análise, recomenda-se conciliar os registros ambíguos, validar capacidades por estádio e ano e estimar modelos com efeitos de clube e temporada e controles de força anterior ao jogo. A avaliação futura da incerteza deverá considerar explicitamente a dependência dos confrontos.
+
+\section{Conclusão}
+A integração de bases públicas permitiu examinar mando, público e produção ofensiva na Série A, com universo descritivo de 9.524 partidas entre 2003 e 2026 e amostras específicas para cada variável. Nas temporadas completas, a vantagem média intraclube de aproveitamento em casa foi de 26,0 pontos percentuais. Público e aproveitamento apresentaram associação positiva moderada, mantida nos cenários de sensibilidade; finalizações no alvo e gols tiveram associação forte, parcialmente relacionada à definição das medidas.
+
+A série anual adicional registra nove lideranças publicadas de público do Flamengo de 2003 a 2025, frente a cinco títulos oficiais de 2003 a 2026. As janelas, os denominadores e a natureza das medidas são diferentes; a incerteza sobre 2004 e a reabertura de 2021 permanecem sinalizadas. A contribuição central é uma análise reprodutível acompanhada de cobertura, critérios de integração e limites explícitos de interpretação. As evidências não permitem concluir que aumentar o público provoque vitórias nem atribuir a variação do mando exclusivamente às restrições da pandemia. A conciliação dos borderôs históricos e modelos que representem a estrutura dos confrontos são os próximos passos para uma inferência mais forte.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+\end{document}

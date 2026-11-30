@@ -1,0 +1,57 @@
+[
+  {
+    "tema": "Enunciado",
+    "url": "https://docs.google.com/document/d/1_ioocJqzU8daCskvRGqEX8y_U4FAcezcSJSOMVArX80/edit",
+    "nota": "Duas bases, ETL, cinco gráficos, duas técnicas, GitHub, artigo SBC; artigo adiado a pedido do usuário."
+  },
+  {
+    "tema": "Público e capacidade",
+    "url": "https://github.com/basedosdados/sdk/blob/master/bases/mundo_transfermarkt_competicoes/brasileirao_serie_a/table_config.yaml",
+    "nota": "Público descrito como presente; público máximo sem vigência histórica explícita."
+  },
+  {
+    "tema": "Retorno público 2021",
+    "url": "https://atletico.com.br/nota-oficial-retorno-de-publico-no-brasileirao/",
+    "nota": "Retorno geral previsto a partir da 23ª rodada; confirmar casos individualmente quando necessário."
+  },
+  {
+    "tema": "Retorno confirmado setembro 2021",
+    "url": "https://ge.globo.com/futebol/noticia/conselho-decide-adiar-jogo-do-bahia-e-define-volta-do-publico-na-serie-a.ghtml",
+    "nota": "Retorno geral início de outubro. Zero registrado até setembro tratado separadamente como contexto de restrição, não como prova de causa individual."
+  },
+  {
+    "tema": "Público 2024",
+    "url": "https://www.kaggle.com/datasets/fabioschirmann/brasileiro-2024-srie-a-dataset",
+    "nota": "Espelho com 380 jogos, quatro públicos ausentes corrigidos por evidência de portões fechados; definição de público não comprovada."
+  },
+  {
+    "tema": "Campeões",
+    "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2025/12/03/todos-os-campeoes-brasileiros-com-titulo-do-flamengo-em-2025-veja-como-ficou-o-ranking.ghtml",
+    "nota": "Lista por temporada, usada até 2025."
+  },
+  {
+    "tema": "Campeão 2026",
+    "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/flamengo-conquista-brasileirao-2026",
+    "nota": "Título confirmado; campeonato ainda em andamento na data de corte. Não comparar público parcial com temporadas completas."
+  },
+  {
+    "tema": "Público pagante 2025",
+    "url": "https://ge.globo.com/gato-mestre/noticia/2025/12/09/campeao-flamengo-domina-rankings-de-publico-e-renda-do-brasileiro-2025-veja-balanco.ghtml",
+    "nota": "Tabela anual completa; granularidade clube-temporada, não partida."
+  },
+  {
+    "tema": "Médias anuais históricas 2003–2006",
+    "url": "https://pt.wikipedia.org/wiki/P%C3%BAblicos_no_Campeonato_Brasileiro_de_Futebol",
+    "nota": "Valores agregados: 2003=10.468; 2004=7.556; 2005=13.600; 2006=12.300 pessoas por partida. A página informa referências históricas da Revista Placar/RSSSF. Não usar como público de cada partida nem misturar automaticamente com a série Transfermarkt."
+  },
+  {
+    "tema": "Público presente do Flamengo 2025",
+    "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/competicoes-copa-verde-imt/flamengo-campeao-do-brasileirao-betano-2025-com-recorde-de-publico",
+    "nota": "CBF informa 62.313 presentes por jogo em 19 mandos; conceito diferente do público pagante agregado do ge."
+  },
+  {
+    "tema": "Público presente do Flamengo 2026 parcial",
+    "url": "https://ftp.flamengo.com.br/noticias/futebol/nacao-faz-sua-parte-e-flamengo-tem-a-melhor-media-de-publico-do-brasileirao-2026-ate-aqui",
+    "nota": "Clube informa 874.544 presentes em 14 mandos no Maracanã, média 62.467, após 28 rodadas; não é média final da temporada."
+  }
+]
